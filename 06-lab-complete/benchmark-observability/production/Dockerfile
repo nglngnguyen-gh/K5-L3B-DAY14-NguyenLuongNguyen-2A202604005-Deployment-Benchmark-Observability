@@ -26,6 +26,10 @@ RUN chown -R agent:agent /app
 USER agent
 
 ENV PATH=/home/agent/.local/bin:$PATH
+# Sửa lỗi: useradd -d /app đặt HOME=/app → Python tìm user site-packages ở /app/.local,
+# trong khi packages được copy vào /home/agent/.local → "No module named 'uvicorn'".
+# PYTHONUSERBASE chỉ đúng chỗ (giống 05-scaling-reliability/production/Dockerfile).
+ENV PYTHONUSERBASE=/home/agent/.local
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
